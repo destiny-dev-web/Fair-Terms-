@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FairTerms – Creative Project Protection & Payment Tracker</title>
+<meta name="claude:search" content="FairTerms is a prototype web app for freelancers and clients. Users create projects, accept agreements, track milestone payments, approve deliverables and manage scope change requests. Clean navy and violet dashboard, similar to a freelance project and invoice tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f6fb;--card:#fff;--ink:#0a1240;--mut:#5d6384;--pri:#5b14ff;--line:#e4e5f0;--ok:#0f9d58;--warn:#d98200;--bad:#d93025;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d1f;--card:#14172e;--ink:#eef0ff;--mut:#9aa0c7;--pri:#8a5cff;--line:#262a4a}}
+:root[data-theme="dark"]{--bg:#0b0d1f;--card:#14172e;--ink:#eef0ff;--mut:#9aa0c7;--pri:#8a5cff;--line:#262a4a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.bar{max-width:980px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;cursor:pointer}
+.logo b{color:var(--pri)}
+nav{display:flex;gap:4px;flex:1}
+nav button{background:none;border:0;color:var(--mut);font:inherit;font-weight:600;padding:8px 12px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--pri);color:#fff}
+.sw{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.sw button{border:0;background:none;color:var(--mut);padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sw button.on{background:var(--ink);color:var(--bg)}
+main{max-width:980px;margin:auto;padding:16px}
+h1{font-size:24px;margin:8px 0 14px}h2{font-size:17px;margin:0 0 10px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.stat small{color:var(--mut);display:block}.stat b{font-size:22px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--line);color:var(--ink);white-space:nowrap}
+.pill.g{background:rgba(15,157,88,.15);color:var(--ok)}.pill.y{background:rgba(217,130,0,.15);color:var(--warn)}.pill.r{background:rgba(217,48,37,.15);color:var(--bad)}.pill.p{background:rgba(91,20,255,.15);color:var(--pri)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:9px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.s{background:var(--line);color:var(--ink)}.btn.sm{padding:5px 10px;font-size:13px}.btn.d{background:var(--bad)}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;margin:4px 0 10px}
+label{font-size:13px;font-weight:600;color:var(--mut)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--pri)}
+.muted{color:var(--mut);font-size:13px}.acts{display:flex;gap:6px;flex-wrap:wrap}
+.note{background:rgba(217,130,0,.12);border-left:4px solid var(--warn);padding:8px 12px;border-radius:8px;margin:8px 0;font-size:14px}
+.hero{background:linear-gradient(135deg,#0a1240,#5b14ff);color:#fff;border-radius:16px;padding:20px;margin-bottom:14px}
+.hero p{margin:4px 0 0;opacity:.85}
+.two{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.two{grid-template-columns:1fr}nav button{padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="logo" onclick="go('dash')"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 28V8a5 5 0 0 1 5-5h12v5H10v5h10v5H10v10z" fill="#0a1240" style="fill:var(--ink)"/><path d="M11 21l4 4 11-12" stroke="#5b14ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fair<b>Terms</b></span></div>
+<nav id="nav"></nav>
+<div class="sw" id="sw"></div>
+</div></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=n=>'₦'+Number(n).toLocaleString('en-NG');
+const now=()=>new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
+let S,role='creative',view='dash',cur=null,tab='overview';
+const seed=()=>({n:2,projects:[{id:1,ref:'FT-0001',title:'Brand Video for Zenith Foods',client:'Zenith Foods Ltd',rev:2,used:1,ver:1,agr:'Accepted',agrAt:'1 Dec 2026, 10:12',
+ms:[{t:'Initial deposit',a:200000,s:'Paid'},{t:'Production milestone',a:150000,s:'Not Paid'},{t:'Final delivery',a:150000,s:'Not Paid'}],
+dl:[{t:'Edited promo video',s:'Submitted for Review'},{t:'Social media cut',s:'In Progress'},{t:'Final export',s:'Not Started'}],
+ch:[],act:[['Project created','1 Dec 2026, 09:40'],['Agreement accepted (v1)','1 Dec 2026, 10:12'],['Payment received: Initial deposit','2 Dec 2026, 14:03']]}]});
+try{S=JSON.parse(localStorage.getItem('ft'))}catch(e){}
+if(!S||!S.projects)S=seed();
+const save=()=>{try{localStorage.setItem('ft',JSON.stringify(S))}catch(e){}};
+const P=()=>S.projects.find(p=>p.id===cur);
+const log=(p,t)=>{p.act.unshift([t,now()]);save()};
+const total=p=>p.ms.reduce((a,m)=>a+m.a,0);
+const paid=p=>p.ms.filter(m=>m.s==='Paid').reduce((a,m)=>a+m.a,0);
+const pc=s=>({Paid:'g',Accepted:'g',Approved:'g','Not Paid':'y',Sent:'y',Draft:'',Rejected:'r',Overdue:'r','Revision Requested':'r','Submitted for Review':'p','In Progress':'p',Pending:'y'}[s]||'');
+const pill=s=>`<span class="pill ${pc(s)}">${esc(s)}</span>`;
+function go(v,id,t){view=v;if(id)cur=id;tab=t||'overview';render()}
+function setRole(r){role=r;render()}
+function render(){
+ $('#nav').innerHTML=[['dash','Dashboard'],['projects','Projects']].concat(role==='creative'?[['new','+ New']]:[]).map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+ $('#sw').innerHTML=[['creative','Creative'],['client','Client']].map(([k,l])=>`<button class="${role===k?'on':''}" onclick="setRole('${k}')">${l}</button>`).join('');
+ if(view==='new'&&role!=='creative')view='dash';
+ $('#app').innerHTML=({dash,projects,new:newP,detail})[view]();
+ window.scrollTo(0,0);
+}
+function dash(){
+ const ps=S.projects,val=ps.reduce((a,p)=>a+total(p),0),pd=ps.reduce((a,p)=>a+paid(p),0);
+ const pend=ps.filter(p=>p.agr==='Sent').length,rev=ps.reduce((a,p)=>a+p.dl.filter(d=>d.s==='Submitted for Review').length,0);
+ return `<div class="hero"><h1 style="margin:0">Welcome to FairTerms</h1><p>Agree clearly. Track every payment. Control scope.</p></div>
+ <div class="grid">
+ <div class="card stat"><small>Projects</small><b>${ps.length}</b></div>
+ <div class="card stat"><small>Total value</small><b>${N(val)}</b></div>
+ <div class="card stat"><small>Received</small><b>${N(pd)}</b></div>
+ <div class="card stat"><small>Outstanding</small><b>${N(val-pd)}</b></div>
+ <div class="card stat"><small>${role==='creative'?'Agreements pending':'Agreements to accept'}</small><b>${pend}</b></div>
+ <div class="card stat"><small>Deliverables in review</small><b>${rev}</b></div></div>
+ <div class="card"><h2>Recent activity</h2>${ps.flatMap(p=>p.act.slice(0,3).map(a=>[p.title,...a])).slice(0,6).map(a=>`<div class="row"><span>${esc(a[1])}<br><span class="muted">${esc(a[0])}</span></span><span class="muted">${a[2]}</span></div>`).join('')||'<p class="muted">No activity yet.</p>'}</div>
+ <p class="muted">Prototype: switch between Creative and Client at the top to see both sides. Data is saved in your browser.</p>`;
+}
+function projects(){
+ return `<h1>Projects</h1>`+(S.projects.map(p=>{const t=total(p),d=paid(p);return `<div class="card" style="cursor:pointer" onclick="go('detail',${p.id})"><div class="row" style="border:0;padding:0"><div><b>${esc(p.title)}</b><br><span class="muted">${p.ref} · ${esc(p.client)}</span></div>${pill('Agreement: '+p.agr)}</div><div class="prog"><i style="width:${t?d/t*100:0}%"></i></div><span class="muted">${N(d)} of ${N(t)} paid</span></div>`}).join('')||'<p class="muted">No projects yet.</p>');
+}
+let draftMs=[{t:'Deposit',a:''},{t:'Final delivery',a:''}];
+function newP(){
+ return `<h1>New project</h1><div class="card"><div class="two"><div><label>Project title</label><input id="nt"></div><div><label>Client name</label><input id="nc"></div></div>
+ <label>Scope & deliverables (one per line)</label><textarea id="nd" rows="4" placeholder="Primary logo&#10;Brand guide"></textarea>
+ <label>Included revisions</label><input id="nr" type="number" value="2" min="0">
+ <h2>Payment milestones</h2><div id="msl">${msHtml()}</div>
+ <div class="acts"><button class="btn s sm" onclick="addMs()">+ Add milestone</button></div>
+ <p><b>Total: <span id="tot">${N(draftMs.reduce((a,m)=>a+(+m.a||0),0))}</span></b></p>
+ <button class="btn" onclick="create()">Create project & draft agreement</button></div>`;
+}
+const msHtml=()=>draftMs.map((m,i)=>`<div class="two"><input value="${esc(m.t)}" oninput="draftMs[${i}].t=this.value" placeholder="Milestone"><input type="number" value="${m.a}" oninput="draftMs[${i}].a=this.value;$('#tot').textContent=N(draftMs.reduce((a,m)=>a+(+m.a||0),0))" placeholder="Amount (₦)"></div>`).join('');
+function addMs(){draftMs.push({t:'',a:''});$('#msl').innerHTML=msHtml()}
+function create(){
+ const t=$('#nt').value.trim(),c=$('#nc').value.trim();
+ if(!t||!c)return alert('Enter a title and client name.');
+ const ms=draftMs.filter(m=>m.t&&+m.a>0).map(m=>({t:m.t,a:+m.a,s:'Not Paid'}));
+ if(!ms.length)return alert('Add at least one milestone with an amount.');
+ const dl=$('#nd').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({t:x,s:'Not Started'}));
+ const p={id:++S.n,ref:'FT-'+String(S.n).padStart(4,'0'),title:t,client:c,rev:+$('#nr').value||0,used:0,ver:1,agr:'Draft',agrAt:'',ms,dl,ch:[],act:[]};
+ S.projects.unshift(p);log(p,'Project created');draftMs=[{t:'Deposit',a:''},{t:'Final delivery',a:''}];go('detail',p.id);
+}
+function detail(){
+ const p=P();if(!p)return projects();
+ const t=total(p),d=paid(p);
+ const tabs=['overview','payments','deliverables','changes','activity'];
+ return `<div class="acts" style="margin-bottom:6px"><button class="btn s sm" onclick="go('projects')">← Back</button></div>
+ <h1 style="margin-top:4px">${esc(p.title)}</h1><p class="muted">${p.ref} · ${esc(p.client)} · Agreement v${p.ver}</p>
+ <div class="tabs">${tabs.map(k=>`<button class="${tab===k?'on':''}" onclick="go('detail',${p.id},'${k}')">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>`+T[tab](p,t,d);
+}
+const T={
+overview:(p,t,d)=>`<div class="card"><h2>Agreement</h2><div class="row"><span>Status ${pill(p.agr)}<br><span class="muted">${p.agrAt?'Accepted '+p.agrAt+' · version '+p.ver:'Not yet accepted'}</span></span>
+<span class="acts">${role==='creative'&&p.agr==='Draft'?`<button class="btn sm" onclick="agr(${p.id},'Sent')">Send to client</button>`:''}${role==='client'&&p.agr==='Sent'?`<button class="btn sm" onclick="agr(${p.id},'Accepted')">Accept</button><button class="btn s sm" onclick="agr(${p.id},'Rejected')">Reject</button>`:''}${role==='creative'&&p.agr==='Rejected'?`<button class="btn sm" onclick="agr(${p.id},'Sent')">Resend</button>`:''}</span></div>
+<p class="muted">Amendments create a new version. The original accepted agreement is never silently changed.</p></div>
+<div class="card"><h2>Summary</h2><div class="row"><span>Total value</span><b>${N(t)}</b></div><div class="row"><span>Paid</span><b>${N(d)}</b></div><div class="row"><span>Outstanding</span><b>${N(t-d)}</b></div>
+<div class="row"><span>Revisions used</span><b>${p.used} / ${p.rev}</b></div>${p.used>p.rev?'<div class="note">Revision allowance exceeded. Additional charges may apply.</div>':''}</div>`,
+payments:(p,t,d)=>`<div class="card"><h2>Payment tracker</h2><div class="prog"><i style="width:${t?d/t*100:0}%"></i></div><span class="muted">${N(d)} paid · ${N(t-d)} outstanding</span>
+${p.ms.map((m,i)=>`<div class="row"><span><b>${esc(m.t)}</b><br><span class="muted">${N(m.a)}</span></span><span class="acts">${pill(m.s)}${m.s!=='Paid'?(role==='client'?`<button class="btn sm" onclick="pay(${p.id},${i},'client')">Pay now</button>`:`<button class="btn s sm" onclick="pay(${p.id},${i},'creative')">Mark paid</button>${m.s==='Not Paid'?`<button class="btn s sm" onclick="od(${p.id},${i})">Overdue</button>`:''}`):''}</span></div>`).join('')}
+<p class="muted">Prototype: “Pay now” simulates a gateway payment.</p></div>`,
+deliverables:(p)=>`<div class="card"><h2>Deliverables</h2>${p.dl.map((x,i)=>`<div class="row"><span>${esc(x.t)}<br>${pill(x.s)}</span><span class="acts">${role==='creative'?(x.s==='Not Started'?`<button class="btn s sm" onclick="dls(${p.id},${i},'In Progress')">Start</button>`:''):''}${role==='creative'&&['In Progress','Revision Requested'].includes(x.s)?`<button class="btn sm" onclick="dls(${p.id},${i},'Submitted for Review')">Submit</button>`:''}${role==='client'&&x.s==='Submitted for Review'?`<button class="btn sm" onclick="dls(${p.id},${i},'Approved')">Approve</button><button class="btn s sm" onclick="dls(${p.id},${i},'Revision Requested')">Request revision</button>`:''}</span></div>`).join('')||'<p class="muted">No deliverables.</p>'}</div>`,
+changes:(p)=>`<div class="card"><h2>Change requests</h2>${p.ch.map((c,i)=>`<div class="row"><span>${esc(c.d)}<br><span class="muted">+${N(c.c)}</span></span><span class="acts">${pill(c.s)}${role==='client'&&c.s==='Pending'?`<button class="btn sm" onclick="chs(${p.id},${i},'Accepted')">Accept</button><button class="btn s sm" onclick="chs(${p.id},${i},'Rejected')">Reject</button>`:''}</span></div>`).join('')||'<p class="muted">No change requests yet.</p>'}</div>
+${role==='creative'?`<div class="card"><h2>New change request</h2><label>Description of extra work</label><input id="cd"><label>Additional cost (₦)</label><input id="cc" type="number"><button class="btn" onclick="addCh(${p.id})">Send to client</button></div>`:''}`,
+activity:(p)=>`<div class="card"><h2>Activity history</h2>${p.act.map(a=>`<div class="row"><span>${esc(a[0])}</span><span class="muted">${a[1]}</span></div>`).join('')}</div>`
+};
+function agr(id,s){const p=S.projects.find(x=>x.id===id);p.agr=s;if(s==='Accepted')p.agrAt=now();log(p,'Agreement '+s.toLowerCase()+(s==='Accepted'?` (v${p.ver})`:''));render()}
+function pay(id,i,who){const p=S.projects.find(x=>x.id===id);p.ms[i].s='Paid';log(p,'Payment received: '+p.ms[i].t+(who==='client'?' (via gateway)':' (marked manually)'));render()}
+function od(id,i){const p=S.projects.find(x=>x.id===id);p.ms[i].s='Overdue';log(p,'Payment overdue: '+p.ms[i].t);render()}
+function dls(id,i,s){const p=S.projects.find(x=>x.id===id);p.dl[i].s=s;if(s==='Revision Requested')p.used++;log(p,p.dl[i].t+': '+s);render()}
+function addCh(id){const p=S.projects.find(x=>x.id===id),d=$('#cd').value.trim(),c=+$('#cc').value;if(!d||!(c>=0))return alert('Add a description and cost.');p.ch.unshift({d,c,s:'Pending'});log(p,'Scope change proposed: '+d);render()}
+function chs(id,i,s){const p=S.projects.find(x=>x.id===id),c=p.ch[i];c.s=s;if(s==='Accepted'){p.ms.push({t:'Change: '+c.d,a:c.c,s:'Not Paid'});p.dl.push({t:c.d,s:'Not Started'});p.ver++;p.agrAt=now();log(p,`Scope change accepted. Amendment created (v${p.ver})`)}else log(p,'Scope change rejected: '+c.d);render()}
+render();
+</script>
+</body>
+</html>
